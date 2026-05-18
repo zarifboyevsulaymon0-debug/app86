@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screenshot Tool</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:500px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.capture-box{
+    background:#334155;
+    padding:25px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.capture-box h1{
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+img{
+    width:100%;
+    margin-top:20px;
+    border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Screenshot Generator</h2>
+
+    <div class="capture-box" id="capture">
+
+        <h1>Hello GitHub 👋</h1>
+
+        <p>
+            Bu screenshot qilib olinadigan box.
+        </p>
+
+    </div>
+
+    <button onclick="takeShot()">
+        Take Screenshot
+    </button>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+function takeShot(){
+
+    html2canvas(
+    document.getElementById("capture"))
+
+    .then(canvas => {
+
+        let img =
+        canvas.toDataURL("image/png");
+
+        document.getElementById("output")
+        .innerHTML =
+        `<img src="${img}">`;
+
+    });
+}
+
+</script>
+
+</body>
+</html>
